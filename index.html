@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-CO" data-v="7456bccb6c">
+<html lang="es-CO" data-v="20aa743065">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -125,6 +125,7 @@ label{display:block;font-weight:600;margin:14px 0 6px}label input[type=checkbox]
 .tira{height:12px;border:1.5px solid var(--tin);border-radius:7px;overflow:hidden}.tira i{display:block;height:100%;background:var(--tin)}
 .ruta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;min-height:56px;padding:12px 0;border:0;border-top:1px solid var(--lin);background:none;text-align:left;cursor:pointer}
 .ruta b{display:block;font-weight:600}.ruta:hover span>b{text-decoration:underline;text-underline-offset:3px}.ruta>small{text-align:right}
+.word{list-style:none;margin:0;padding:0;columns:2 340px;column-gap:40px}.word li{break-inside:avoid;padding:7px 0}.word a{display:inline-block;padding:4px 0}.word small{color:var(--sua);white-space:nowrap}
 .modos{display:grid;gap:0}.modos li{padding:18px 0;border-top:1px solid var(--lin)}.modos p{color:var(--sua);font-size:15px;margin-bottom:10px}
 .modos.gd{grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:0 40px;margin-top:20px}.modos.gd li{display:flex;flex-direction:column;align-items:flex-start}.modos.gd li p{flex:1}.modos.gd li p+p{flex:0}.modos.gd.par{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
 .ajustes{margin-top:12px;max-width:640px}
@@ -216,7 +217,7 @@ summary::after{content:"";position:absolute;right:8px;top:19px;width:8px;height:
 /* biblioteca */
 .libro{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;padding-top:20px}
 .toc{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;font-size:15px}.toc ol{list-style:none;padding:0;margin:0}.toc li{margin:5px 0}.toc li.ya>.lk{color:var(--sua)}.toc li.aqui>.lk{background:var(--ama);color:var(--at);box-shadow:0 0 0 4px var(--ama);border-radius:2px}.toc li ul{display:none;list-style:none;margin:8px 0 10px;padding:0 0 0 14px;border-left:1.5px solid var(--lin);font-size:14px}.toc li.aqui ul{display:block}.toc li.parte{margin:16px 0 6px;font-weight:700}.toc li.parte:first-child{margin-top:4px}.toc details{border:0}.toc .lk{text-decoration:none}.toc .lk:hover{text-decoration:underline}
-.doc{font-family:var(--lee);line-height:1.62;max-width:760px}.doc>section{border-bottom:1px solid var(--lin);padding-bottom:12px;content-visibility:auto;contain-intrinsic-size:auto 1400px}.doc h2{font-size:1.45em}.doc h3{font-size:1.18em;margin:1.5em 0 .4em}.doc h4,.doc h5{font:700 1.02em/1.3 var(--ui);margin:1.3em 0 .3em}.doc p,.doc li{font-size:1em;max-width:none}.doc li{margin:.35em 0}.doc blockquote{margin:1em 0;padding:12px 18px;background:var(--cam);border-radius:12px}.doc blockquote p:last-child{margin:0}.doc .tabla{margin:1em 0}.doc table{font:400 15px/1.45 var(--ui);min-width:520px}.doc a{word-break:break-word}.doc pre{white-space:pre-wrap;background:var(--cam);padding:14px;border-radius:12px;font-size:15px}
+.doc{font-family:var(--lee);line-height:1.62;max-width:760px}.doc>section{border-bottom:1px solid var(--lin);padding-bottom:12px;content-visibility:auto;contain-intrinsic-size:auto 1400px}.doc h2{font-size:1.45em}.doc>.parte{font-size:1.75em;font-stretch:88%;margin:1.5em 0 0;padding-top:.55em;border-top:3px solid var(--tin)}.doc>.parte:first-child{margin-top:0}.doc h3{font-size:1.18em;margin:1.5em 0 .4em}.doc h4,.doc h5{font:700 1.02em/1.3 var(--ui);margin:1.3em 0 .3em}.doc p,.doc li{font-size:1em;max-width:none}.doc li{margin:.35em 0}.doc blockquote{margin:1em 0;padding:12px 18px;background:var(--cam);border-radius:12px}.doc blockquote p:last-child{margin:0}.doc .tabla{margin:1em 0}.doc table{font:400 15px/1.45 var(--ui);min-width:520px}.doc a{word-break:break-word}.doc pre{white-space:pre-wrap;background:var(--cam);padding:14px;border-radius:12px;font-size:15px}
 .apx{margin-top:32px;font-size:.94em}.apx section{padding-bottom:12px}
 .hallado{background:var(--ama);color:var(--at);box-shadow:0 0 0 6px var(--ama);border-radius:4px}
 .vf{font:700 .8em var(--ui);color:var(--ok);cursor:help}.abc{list-style:upper-alpha;padding-left:28px;margin:.4em 0 .8em}.doc .rta{border:0;margin:.2em 0 1.4em}.doc .rta summary{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:1.5px solid var(--lin);border-radius:22px;font:500 15px var(--ui);list-style:none}.doc .rta summary::-webkit-details-marker{display:none}.doc .rta summary::after{display:none}.doc .rta summary:hover{border-color:currentColor;text-decoration:none}.doc .rta[open] summary{margin-bottom:10px}.doc .rta p{padding:12px 16px;background:var(--ver);border-radius:12px}
@@ -419,6 +420,7 @@ const fechaCorta = iso => { const [a, m, d] = iso.split('-').map(Number); return
 /* Dirección permanente. SITIO solo existe en la versión pública: ahí se guarda la página para abrirla sin internet. */
 const ENLACE = 'https://369dlt.github.io/estudio-pgn/';
 const SITIO = !!document.documentElement.dataset.v, VERSION = SITIO ? '?v=' + document.documentElement.dataset.v : '';
+const EN_WORD = f => (SITIO ? '' : ENLACE) + 'word/' + f; // los cuadernos en Word solo están en la versión pública
 const IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const instalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
@@ -528,11 +530,17 @@ function inl(txt, seen) {
   return esc(siglas(txt, seen))
     .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[\s(«])\*([^*\n]+)\*/g, '$1<i>$2</i>').replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/(^|[\s(])(https?:\/\/(?:www\.)?([^\s<\/]+)[^\s<]*?)(?=[.,;:)]*(?:\s|<|$))/g, '$1<a href="$2" rel="noopener">$3</a>')
     .replace(/\[VERIFICAR[^\]]*\]/g, m => '<span class="porver">' + m + '</span>')
     .replace(/⟦TACHADO:\s*([^⟧]*)⟧/g, '<s title="Tachado en la fuente oficial: inexequible o derogado">$1</s>')
     .replace(/\n/g, '<br>');
 }
-const parrafos = (t, seen) => (t || '').split(/\n{2,}/).map(p => '<p>' + inl(p, seen) + '</p>').join('');
+/* Párrafos; los renglones que empiezan por «- » salen como lista. */
+const parrafos = (t, seen) => (t || '').split(/\n{2,}/).map(p => {
+  let h = '', lista = false;
+  for (const r of p.split('\n')) { const x = r.startsWith('- '); h += (x && !lista ? '<ul class="llana">' : !x && lista ? '</ul>' : '') + (x ? '<li>' + inl(r.slice(2), seen) + '</li>' : '<p>' + inl(r, seen) + '</p>'); lista = x; }
+  return h + (lista ? '</ul>' : '');
+}).join('');
 
 /* Resalta trozos exactos: marcas = [[lista, clase]…] */
 function resaltar(txt, marcas, seen) {
@@ -656,9 +664,13 @@ const ordenar = (q, r) => Motor.barajar(Object.keys(q.op), r);
 
 const btn = (ac, txt, cl = '', extra = '') => `<button type="button" class="bt ${cl}" data-ac="${ac}" ${extra}>${txt}</button>`;
 
+/* Una cita puede reunir varios artículos: un botón para cada uno */
+const nomArt = c => c.split(':')[1].replace(/^T/, 'transitorio ').replace('-BIS', '-bis');
+const verArt = n => !n || !n.cod ? '' : [n.cod].concat(n.mas || []).map((c, i, L) => ` <button type="button" class="lk" data-ac="articulo" data-c="${esc(c)}">${L.length > 1 ? 'Ver el artículo ' + esc(nomArt(c)) : 'Ver el artículo completo'}</button>`).join('');
+
 function normaHtml(n, seen, abierta) {
   if (!n) return '';
-  const lit = n.literal || n.texto || '', art = n.cod ? ` <button type="button" class="lk" data-ac="articulo" data-c="${esc(n.cod)}">Ver el artículo completo</button>` : '';
+  const lit = n.literal || n.texto || '', art = verArt(n);
   const ver = n.estado === 'VERIFICAR' ? ' <span class="porver">[VERIFICAR]</span>' : '';
   return `<figure class="norma"><figcaption>${inl(n.cita, seen)}${ver}</figcaption><blockquote>${resaltar(lit, [[n.decide ? [].concat(n.decide) : [], 'regla']], seen)}</blockquote>${n.fuente ? `<a class="fte" href="${esc(n.fuente)}" rel="noopener">${esc(n.fuente.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a>` : ''}${art}</figure>`;
 }
@@ -697,7 +709,7 @@ function desarme(q, est, seen, op = {}) {
 /* La regla: si la explicación ya transcribe la norma, se subraya ahí; si no, va primero el texto literal. */
 function reglaHtml(q, seen) {
   const J = (q.just && q.just[q.r] || '').replace(/^Esta opci[oó]n es correcta,?\s*/i, 'Es correcta '), f = q.fn, n = (q.normas || []).find(x => (x.literal || '').includes(f.literal)), dentro = J.includes(f.literal);
-  const ver = n && n.cod ? ` <button type="button" class="lk" data-ac="articulo" data-c="${esc(n.cod)}">Ver el artículo completo</button>` : '';
+  const ver = verArt(n);
   return '<h3>La regla y cómo se aplica</h3>' + (dentro ? `<p>${resaltar(J, [[[f.literal], 'regla']], seen)}</p><p class="nota-p">${inl(f.cita, seen)}.${ver}</p>`
     : (n ? normaHtml({ ...n, literal: ventana(n.literal, f.literal), decide: f.literal }, seen) : `<p class="frase"><mark class="regla">«${inl(f.literal, seen)}»</mark> <cite>${inl(f.cita, seen)}</cite></p>`) + (J ? `<p>${inl(J, seen)}</p>` : ''));
 }
@@ -1183,6 +1195,7 @@ Vistas.simulacro = () => {
     ${fila('medio', 'Las 90 de conocimientos: 30 básicas y 60 específicas de tu convocatoria.', libres < 90 ? 'Te quedan ' + libres + ' sin ver: saldrán algunas repetidas.' : 'A mitad del camino.')}
     ${fila('completo', R && R.uFin ? 'Ya usaste las reservadas el ' + fechaCorta(R.uFin) + '. Este se arma con las vistas hace más tiempo.' : `Las 130 en una sola sentada, con ${R ? R.fin.length : 0} preguntas guardadas que no verás antes. Las demás son las que viste hace más tiempo.`, D != null && D > 12 ? 'Guárdalo para el ' + fechaCorta(Motor.suma(E.perfil.examen, -9)) + ', nueve días antes.' : 'Entre 7 y 10 días antes de la prueba.')}
     </ul>${nT < (hayE ? 60 : 90) ? `<p class="nota-p">Este banco trae ${nT} preguntas de los temas${hayE ? ' específicos' : ''} de tu convocatoria. Los simulacros de 90 y de 130 se completan con otras.</p>` : ''}
+    ${(Datos.base.word || []).some(x => x[1] === '13') ? `<p>La prueba se responde en papel. Haz al menos uno así: <a href="${EN_WORD(Datos.base.word.find(x => x[1] === '13')[0])}" download>descarga el simulacro para imprimir</a>, con hoja de respuestas y clave.</p>` : ''}
     <section class="dos"><div><h2>Cómo se maneja el tiempo</h2><ul class="llana"><li>130 preguntas en 4 horas dan <b>111 segundos</b> por pregunta.</li><li>Tres controles: en la 35 debe ir 1 hora; en la 70, 2 horas; en la 105, 3 horas.</li><li>A los dos minutos sin respuesta: marca la mejor, señálala y sigue.</li><li>No dejes ninguna en blanco. En la guía de la Contraloría la pregunta sin responder vale cero y no se anuncia descuento por error.</li><li>Cambia una respuesta solo si encuentras una razón: un hecho o una palabra que no habías visto.</li></ul></div>
     <div><h2>Lo que se sabe y lo que no</h2><p>La Procuraduría no ha publicado cuántas preguntas tendrá la prueba ni cuánto durará. Este formato es el que la misma Universidad de Antioquia usó con la Contraloría en 2026: 30 básicas, 60 específicas y 40 comportamentales.</p><p>El puntaje oficial no será tu número de aciertos: se calcula comparándote con los demás de tu convocatoria.</p></div></section>
     ${h.length ? `<h2>Tus simulacros</h2><div class="tabla"><table><thead><tr><th>Fecha</th><th>Cuál</th><th>Conocimientos</th><th>Comportamentales</th><th>Tiempo</th></tr></thead><tbody>${h.map(a => `<tr><td>${fechaCorta(a.fecha.slice(0, 10))}</td><td>${esc(a.modo)}</td><td>${a.aciertos} de ${a.total}</td><td>${a.ct ? a.ca + ' de ' + a.ct : 'No tenía'}</td><td>${reloj(a.seg)}</td></tr>`).join('')}</tbody></table></div>` : ''}</div>`,
@@ -1296,7 +1309,8 @@ Vistas.biblioteca = () => {
   const otra = (a, t, d) => `<li><button type="button" class="ruta" data-ac="ir" data-a="${a}"><span><b>${t}</b><small>${d}</small></span></button></li>`;
   pintar(banda('Biblioteca', 'Los cuadernos completos, los artículos que más se preguntan y las siglas.', `<label for="bus" class="so">Buscar en todo el material</label><input id="bus" type="search" class="gr" autocomplete="off" placeholder="Busca: suspensión provisional, artículo 93, caducidad…">`) +
     `<div class="ancho"><div id="hal"></div><section id="est"><h2>Para consultar</h2><ul class="rutas">${otra('codigo', 'Los artículos que se preguntan', 'Texto completo, tomado de la Secretaría del Senado el 30 de diciembre de 2026')}${otra('siglas', 'Siglas', lasSiglas().length + ' abreviaturas con su significado')}${NV ? otra('novedades', 'Novedades', 'Lo que cambió en 2026 y ya se pregunta distinto') : ''}</ul>
-      <h2>Cuadernos</h2><ul class="rutas">${C_.map(fila).join('')}</ul></section></div>`);
+      <h2>Cuadernos</h2><ul class="rutas">${C_.map(fila).join('')}</ul>
+      ${(Datos.base.word || []).length ? `<h2>En Word, para imprimir</h2><p>El 13 es un simulacro como el de la prueba: 130 preguntas, hoja de respuestas para rellenar y clave.</p><ul class="word">${Datos.base.word.map(([f, c, t, k]) => `<li><a href="${EN_WORD(f)}" download>${esc(c)}. ${esc(t)}</a> <small>${k > 999 ? (k / 1024).toFixed(1).replace('.', ',') + ' MB' : k + ' KB'}</small></li>`).join('')}</ul>` : ''}</section></div>`);
   let h; $('#bus').addEventListener('input', e => { clearTimeout(h); const v = e.target.value; h = setTimeout(() => buscarTodo(v), 220); });
 };
 
@@ -1350,21 +1364,23 @@ Vistas.cuaderno = async id => {
     return `${q}<li data-n="${s.n}" class="${p[s.n] ? 'ya' : ''}"><button type="button" class="lk" data-ac="sec" data-i="${s.n}">${esc(s.h)}</button>${sub}</li>`;
   }).join('');
   const sec = (s, leer) => `<section id="s${s.n}"><h2>${esc(s.h)}</h2>${s.b}${leer ? `<p class="acc"><label class="leida"><input type="checkbox" data-i="${s.n}" ${p[s.n] ? 'checked' : ''}> Ya la leí</label></p>` : ''}</section>`;
+  parte = null; const conParte = s => { const q = s.p && s.p !== parte ? `<h2 class="parte">${esc(s.p)}</h2>` : ''; parte = s.p || parte; return q + sec(s, 1); };
   const va = b => { const s = $('#s' + b.dataset.i), j = b.dataset.j, x = j != null ? $(`[data-h="${j}"]`, s) : s; if (innerWidth < 900) $('.toc details').open = false; (x || s).scrollIntoView({ behavior: 'smooth' }); };
   const ojo = window.IntersectionObserver ? new IntersectionObserver(L => L.forEach(e => { if (e.isIntersecting) $$('.toc li[data-n]').forEach(l => l.classList.toggle('aqui', 's' + l.dataset.n === e.target.id)); }), { rootMargin: '-10% 0px -80% 0px' }) : null;
   const zoom = d => { E.zoom = Math.max(0.8, Math.min(1.5, Math.round(((E.zoom || 1) + d) * 10) / 10)); guardar('zoom'); $('.doc').style.fontSize = E.zoom + 'em'; };
   pintar(banda(esc(m.title), esc(m.subtitle || ''), `<p class="nota-p"><span id="cta">${cta()}</span>. Cuaderno ${esc(m.code)}, revisado el 30 de diciembre de 2026.</p>`) +
     `<div class="ancho libro"><nav class="toc" aria-label="Secciones"><details open><summary>Secciones</summary><ol>${toc}</ol></details><p class="acc">${btn('men', 'Letra menor', 'mini')}${btn('may', 'Letra mayor', 'mini')}</p></nav>
-     <div class="doc" style="font-size:${E.zoom || 1}em">${S.map(s => sec(s, 1)).join('')}${X.length ? `<details class="apx"><summary>Fuentes consultadas y puntos por verificar</summary>${X.map(s => sec(s)).join('')}</details>` : ''}</div></div>`,
+     <div class="doc" style="font-size:${E.zoom || 1}em">${S.map(conParte).join('')}${X.length ? `<details class="apx"><summary>Fuentes consultadas y puntos por verificar</summary>${X.map(s => sec(s)).join('')}</details>` : ''}</div></div>`,
   { sec: va, men: () => zoom(-0.1), may: () => zoom(0.1) }, { salir: () => ojo && ojo.disconnect() });
   $('.doc').addEventListener('change', e => { const i = e.target.dataset.i; if (i == null) return; if (e.target.checked) p[i] = true; else p[i] = false; guardar('progress'); $('#cta').textContent = cta(); $(`.toc li[data-n="${i}"]`).classList.toggle('ya', e.target.checked); });
   if (ojo) S.forEach(s => ojo.observe($('#s' + s.n)));
   if (innerWidth < 900) $('.toc details').open = false;
   if (salto) saltarA(salto); salto = null;
 };
+const liso = t => llano(t).replace(/[^a-z0-9ñ]+/g, ' ').trim(); // para comparar títulos sin fijarse en la puntuación
 function saltarA(g) {
   let d = g.n != null ? $('#s' + g.n) : null;
-  if (g.t) { const w = llano(g.t), H = $$('.doc h2,.doc h3'); d = H.find(h => llano(h.textContent) === w) || H.find(h => { const x = llano(h.textContent); return x.includes(w) || (x.length > 12 && w.includes(x)); }) || null; }
+  if (g.t) { const w = liso(g.t), H = $$('.doc h2,.doc h3'); d = H.find(h => liso(h.textContent) === w) || H.find(h => { const x = liso(h.textContent); return x.includes(w) || (x.length > 12 && w.includes(x)); }) || null; }
   if (!d) return;
   if (g.w) { const f = $$('p,li,td,h3,h4,blockquote', d).find(x => llano(x.textContent).includes(g.w)); if (f) { f.classList.add('hallado'); d = f; } }
   for (let x = d.closest('details'); x; x = x.parentElement.closest('details')) x.open = true;
@@ -1372,7 +1388,7 @@ function saltarA(g) {
 }
 
 Vistas.codigo = async () => {
-  pintar(banda('Los artículos que se preguntan', 'Texto completo de los artículos que deciden preguntas, tarjetas y lecciones. Lo tachado fue declarado inexequible o derogado, según la fuente oficial.', '<label for="bco" class="so">Buscar un artículo</label><input id="bco" type="search" class="gr" autocomplete="off" placeholder="1952 93, petición, delegación…">') + '<div class="ancho" id="cod"><p>Abriendo los códigos…</p></div>');
+  pintar(banda('Los artículos que se preguntan', 'Texto completo de los artículos que deciden preguntas, tarjetas y lecciones. Lo tachado fue declarado inexequible o derogado, según la fuente oficial. Se corrigieron las erratas evidentes de la copia en línea.', '<label for="bco" class="so">Buscar un artículo</label><input id="bco" type="search" class="gr" autocomplete="off" placeholder="1952 93, petición, delegación…">') + '<div class="ancho" id="cod"><p>Abriendo los códigos…</p></div>');
   const K = await traer('codigo', '#cod'); if (!K || location.hash !== '#codigo') return;
   const N = {}; K.a.forEach(a => (N[a.k] = N[a.k] || []).push(a));
   const todas = () => Object.keys(N).sort((a, b) => N[b].length - N[a].length).map(k => `<details class="ley"><summary>${esc(K.n[k])} <small>${cant(N[k].length, 'artículo', 'artículos')}</small></summary><p class="fichas">${N[k].map(a => `<button type="button" class="fi" data-ac="articulo" data-c="${k}:${a.n}">${esc(a.n)}</button>`).join('')}</p></details>`).join('');
@@ -1384,12 +1400,12 @@ Vistas.codigo = async () => {
   $('#cod').innerHTML = lis(''); $('#bco').addEventListener('input', e => { $('#cod').innerHTML = lis(e.target.value); });
 };
 /* Casi todo viene del Senado; lo demás trae su origen en K.o */
-const deDonde = (K, k, a) => { const o = (K.o || {})[k] || ['la Secretaría del Senado', K.u + k + (a.p || '.html')]; return o[1] ? `<a href="${esc(o[1])}" rel="noopener">${esc(o[0])}</a>` : esc(o[0]); };
+const deDonde = (K, k, a) => { const o = a.o || (K.o || {})[k] || ['la Secretaría del Senado', K.u + k + (a.p || '.html')], el = /^el /.test(o[0]), t = esc(el ? o[0].slice(3) : o[0]); return (el ? 'del ' : 'de ') + (o[1] ? `<a href="${esc(o[1])}" rel="noopener">${t}</a>` : t); };
 async function verArticulo(c) {
   const d = $('#panel'), [k, n] = c.split(':'), cierra = btn('cierra', 'Cerrar', 'mini'); d.innerHTML = '<p>Abriendo el artículo…</p>'; if (!d.open) d.showModal();
   try {
     const K = await cargar('codigo'), a = K.a.find(x => x.k === k && x.n === n);
-    d.innerHTML = a ? `<header><h2>Artículo ${esc(n.replace(/^T/, 'transitorio '))}</h2>${cierra}<p>${esc(K.n[k])}</p></header>${a.av ? `<div class="cambio"><p><b>Este artículo cambió.</b> ${inl(a.av[0], {})}</p><p class="nota-p">Lo que sigue es el texto anterior. <a href="${esc(a.av[1])}" rel="noopener">Ver la ley nueva</a></p></div>` : ''}<div class="art">${a.t.split(/\n+/).map(p => '<p>' + inl(p, {}) + '</p>').join('')}</div><p class="nota-p">Tomado de ${deDonde(K, k, a)} el 30 de diciembre de 2026.</p>` : `<p>Ese artículo no está en la biblioteca del material.</p>${cierra}`;
+    d.innerHTML = a ? `<header><h2>Artículo ${esc(n.replace(/^T/, 'transitorio '))}</h2>${cierra}<p>${esc(K.n[k])}</p></header>${a.av ? `<div class="cambio"><p><b>Este artículo cambió.</b> ${inl(a.av[0], {})}</p><p class="nota-p">Lo que sigue es el texto anterior. <a href="${esc(a.av[1])}" rel="noopener">Ver la ley nueva</a></p></div>` : ''}<div class="art">${a.t.split(/\n+/).map(p => '<p>' + inl(p, {}) + '</p>').join('')}</div><p class="nota-p">Tomado ${deDonde(K, k, a)} el 30 de diciembre de 2026.${a.e ? ' ' + esc(a.e) : ''}</p>` : `<p>Ese artículo no está en la biblioteca del material.</p>${cierra}`;
     d.scrollTop = 0;
   } catch (e) { d.innerHTML = `<p>No llegó el artículo. Revisa la conexión y vuelve a intentarlo.</p><p class="acc">${btn('articulo', 'Volver a intentar', 'pri', `data-c="${esc(c)}"`)}${cierra}</p>`; }
 }
@@ -1423,6 +1439,8 @@ const GA = {
   causa: b => { const f = b.closest('.causa'), id = f.dataset.q, x = E.errores[id] = E.errores[id] || {}; x.t = x.t === b.dataset.k ? null : b.dataset.k; $$('.fi', f).forEach(y => y.setAttribute('aria-pressed', y.dataset.k === x.t)); guardar('errores'); },
   tono: () => { const r = document.documentElement, o = r.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'), n = o === 'dark' ? 'light' : 'dark'; r.dataset.theme = n; LS.set('tono', n); }
 };
+/* Las normas y sentencias se abren aparte: así no se pierde la pregunta o el simulacro que está en pantalla */
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="http"]'); if (a && a.origin !== location.origin) a.target = '_blank'; }, true);
 document.addEventListener('click', e => { const b = e.target.closest('[data-ac]'); if (!b || b.disabled) return; const f = (V.ac && V.ac[b.dataset.ac]) || GA[b.dataset.ac]; if (f) { e.preventDefault(); f(b); } });
 /* Lo escrito se guarda mientras se escribe: si la página se recarga, no se pierde. */
 let espera = null;

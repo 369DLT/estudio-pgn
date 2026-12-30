@@ -1,5 +1,5 @@
 /* Guarda la página en el aparato para que abra sin internet. Con conexión, siempre se busca primero la versión nueva. */
-const V = '7456bccb6c', CAJA = 'pgn-' + V, LETRAS = 'letras-1';
+const V = '20aa743065', CAJA = 'pgn-' + V, LETRAS = 'letras-1';
 const TODO = ['./', 'icono.svg', 'manifest.webmanifest', ...['base', 'preguntas', 'comport', 'tarjetas', 'lecciones', 'cuadernos', 'codigo'].map(x => 'datos/' + x + '.json?v=' + V)];
 
 self.addEventListener('install', e => e.waitUntil((async () => {
