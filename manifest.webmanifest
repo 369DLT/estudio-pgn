@@ -1,0 +1,17 @@
+{
+  "name": "Concurso Procuraduría: página de estudio",
+  "short_name": "Concurso PGN",
+  "description": "Preguntas tipo caso, lecciones, simulacros y cuadernos para el concurso de méritos 2026 de la Procuraduría.",
+  "lang": "es-CO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icono.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "icono-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "icono-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "icono-lleno-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}
